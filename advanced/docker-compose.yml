@@ -1,0 +1,14 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins-compose
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins-home-compose:/var/jenkins_home
+    restart: unless-stopped
+
+volumes:
+  jenkins-home-compose:
+    external: true
